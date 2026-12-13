@@ -13,11 +13,16 @@
   --kenar:clamp(16px,5vw,80px);--ust:64px;
   --cik:cubic-bezier(.16,1,.3,1);--kapa:cubic-bezier(.5,0,.85,.4);
   --zemin:var(--gece);
+  
+  --doku:url(/onizleme-kvip/zemin-kapitone.webp);--doku-boy:240px;
+  --isik-1:radial-gradient(70rem 46rem at 92% -6rem,rgba(230,207,139,.085),rgba(230,207,139,.03) 48%,transparent 72%);
+  --isik-2:radial-gradient(60rem 44rem at -12% 48%,rgba(214,170,96,.045),transparent 68%);
+  --isik-3:radial-gradient(64rem 40rem at 108% 90%,rgba(230,207,139,.05),transparent 68%);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--gece);color:var(--fildisi);font-family:var(--govde);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
-body{margin:0;background:transparent;font-weight:500;font-size:1.0625rem;line-height:1.6;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--isik-1),var(--isik-2),var(--isik-3),var(--doku) 0 0/var(--doku-boy) repeat,#0f0c09;font-weight:500;font-size:1.0625rem;line-height:1.6;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
 main,.alt-son{overflow-x:clip;position:relative}
 img,svg,video{display:block;max-width:100%}
 img{height:auto}
@@ -59,10 +64,9 @@ figure{margin:0}
 .bag:focus-visible .ok{transform:translateX(3px)}
 
 
-.ust{position:fixed;inset:0 0 auto;height:var(--ust);z-index:50;display:flex;align-items:center;gap:20px;padding:0 var(--kenar);transition:transform .45s var(--cik)}
+.ust{position:fixed;inset:0 0 auto;height:var(--ust);z-index:50;display:flex;align-items:center;gap:20px;padding:0 var(--kenar)}
 .ust-zemin{position:absolute;inset:0;z-index:-1;background:rgba(11,10,8,.95);border-bottom:1px solid var(--cizgi);opacity:0;transition:opacity .4s}
 .kay .ust-zemin,.menu-acik .ust-zemin,.yok-sayfa .ust-zemin{opacity:1}
-.kay.asagi:not(.menu-acik) .ust{transform:translateY(-101%)}
 .ust-logo{display:flex;align-items:center;min-height:44px;margin-right:auto;text-decoration:none}
 .kelime{font:600 15px/1 var(--yazi-ad);letter-spacing:.14em;color:var(--altin)}
 .ust-nav{display:none;gap:4px}
@@ -97,23 +101,12 @@ figure{margin:0}
 @media (min-width:1024px){.ust-nav{display:flex}.menu{display:none}.ust-rez{margin-left:8px}}
 
 
-.zemin{--t:max(640px,72vh);position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(170deg,#0b0a08 0%,#15110b 38%,#1b150d 62%,#0e0c09 100%)}
-.z-cizgi,.z-derin{position:absolute;left:-6%;right:-6%;top:-4%;height:calc(108% + var(--t));background:url(/onizleme-kvip/zemin.svg) 0 0/var(--t) var(--t) repeat;will-change:transform}
-.z-derin{--t:max(1100px,124vh);opacity:.4;transform:scaleX(-1)}
-@media (prefers-reduced-motion:no-preference){
-  .z-cizgi{animation:z-kay 60s ease-in-out infinite alternate,z-akis 1s linear 6 both;animation-timeline:auto,scroll(root)}
-  .z-derin{animation:z-derin 90s ease-in-out infinite alternate,z-akis 1s linear 2 both;animation-timeline:auto,scroll(root)}
-}
-@keyframes z-kay{from{transform:translate3d(-2.5%,0,0)}to{transform:translate3d(2.5%,-1.5%,0)}}
-@keyframes z-derin{from{transform:translate3d(3%,0,0) scaleX(-1)}to{transform:translate3d(-3%,-1.5%,0) scaleX(-1)}}
-@keyframes z-akis{from{translate:0 0}to{translate:0 calc(var(--t)*-1)}}
-
-
 .imlec{display:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .imlec{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .4s}
+  .imlec{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .4s;contain:strict;width:0;height:0}
   .imlec-var .imlec{opacity:1}
   .im-halka,.im-nokta{position:absolute;left:0;top:0;will-change:transform}
+  .im-halka{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
   .im-halka::before,.im-halka::after{content:"";position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;transition:transform .35s var(--cik),opacity .35s}
   .im-halka::before{border:1.5px solid var(--altin);opacity:.7}
   .im-halka::after{background:rgba(230,207,139,.1);opacity:0}
@@ -132,7 +125,26 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.08}
 
 
 .acilis{display:grid;gap:28px;align-content:start;padding-top:calc(var(--ust) + 12px);min-height:100svh}
-.h-foto{--k:16px;width:100%;max-width:1157px}
+
+.h-medya{display:grid;gap:10px;min-width:0}
+.h-film{--k:16px;width:100%;margin:0}
+.h-film video{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#0f0c09 url(/onizleme-kvip/media/acilis-480.webp) center/cover}
+.h-oynat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;cursor:pointer;
+  background:rgba(11,10,8,.74);color:var(--fildisi);font:600 1rem/1 var(--govde);box-shadow:inset 0 0 0 1.5px var(--altin-orta)}
+.h-oynat svg{width:14px;height:14px;color:var(--altin)}
+.film-serit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.film-kart{position:relative;display:grid;gap:6px;text-decoration:none;color:var(--fildisi)}
+.film-kart img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;outline:1px solid var(--cizgi2);outline-offset:2px;background:#0f0c09}
+.film-kart .ig-oynat{top:6px;right:6px}
+.film-kart span.f-ad{font-size:1rem;font-weight:600;line-height:1.2}
+.film-kart:focus-visible{outline-offset:4px}
+@media (hover:hover) and (pointer:fine){.film-kart:hover img{outline-color:var(--altin)}}
+.film-pencere{padding:0;border:0;background:transparent;color:var(--fildisi);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+.film-pencere[open]{display:grid;place-items:center}
+.film-pencere::backdrop{background:rgba(5,4,3,.94)}
+.film-pencere video{height:min(84svh,150vw);width:auto;max-width:94vw;aspect-ratio:9/16;background:#000}
+.f-kapat{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-width:48px;min-height:48px;padding:0 14px;border:0;cursor:pointer;
+  background:rgba(11,10,8,.8);color:var(--fildisi);font:600 1rem/1 var(--govde);box-shadow:inset 0 0 0 1.5px var(--altin-orta)}
 .acilis-ic{display:grid;gap:18px;align-content:start}
 .koordinat{display:flex;align-items:center;gap:12px;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--altin)}
 .koordinat::before{content:"";width:28px;height:1px;background:var(--altin-orta)}
@@ -149,19 +161,20 @@ h1 em{font-style:normal;color:var(--fildisi2);font-weight:400}
 @media (min-width:1024px){
   .acilis{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:clamp(40px,5vw,80px);padding-top:calc(var(--ust) + 24px);padding-bottom:64px}
   .acilis-ic{grid-row:1;grid-column:1}
-  .h-foto{grid-column:2;--k:20px;padding:10px}
+  .h-medya{--fh:min(74svh,700px);grid-column:2;grid-template-columns:auto auto;justify-content:end;align-items:start;gap:16px}
+  .h-film{--k:20px;padding:10px}
+  .h-film video{height:var(--fh);width:auto;aspect-ratio:4/5}
+  .film-serit{--rh:calc((var(--fh) + 20px - 30px) / 4);grid-template-columns:calc(var(--rh) * 9 / 16);grid-auto-rows:var(--rh);gap:10px}
+  .film-kart{height:100%}
+  .film-kart img{height:100%;width:100%}
+  .film-kart span.f-ad{position:absolute;left:6px;right:6px;bottom:6px;font-size:.8rem;background:rgba(11,10,8,.74);padding:3px 5px;justify-self:start}
 }
 @media (prefers-reduced-motion:no-preference){
-  .js .h-foto>img{animation:acil 1.3s var(--cik) .1s both}
   .js .h-cizgi i{animation:ciz 1.5s var(--cik) .55s both}
   .js .h-dur.son i::after{animation:yan .5s var(--cik) 1.75s both}
-  .js .acilis-ic>*{animation:gel .9s var(--cik) both;animation-delay:calc(var(--n,0)*80ms + 120ms)}
-  .js .acilis-ic>:nth-child(2){--n:1}.js .acilis-ic>:nth-child(3){--n:2}.js .acilis-ic>:nth-child(4){--n:3}.js .acilis-ic>:nth-child(5){--n:4}
 }
-@keyframes acil{from{clip-path:polygon(var(--k2) 18%,calc(100% - var(--k2)) 18%,100% 18%,100% 82%,calc(100% - var(--k2)) 82%,var(--k2) 82%,0 82%,0 18%)}}
 @keyframes ciz{from{transform:scaleX(0)}}
 @keyframes yan{from{transform:scale(0)}}
-@keyframes gel{from{opacity:0;transform:translateY(14px)}}
 
 
 @media (prefers-reduced-motion:no-preference){
@@ -239,51 +252,22 @@ h1 em{font-style:normal;color:var(--fildisi2);font-weight:400}
   .kartpostal{width:200px}.kartpostal.k2{width:160px}
 }
 
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .js .rota{timeline-scope:--d1,--d2,--d3,--d4,--d5,--d6,--d7,--d8}
-    .js #durak-1{view-timeline:--d1 block}.js #durak-2{view-timeline:--d2 block}.js #durak-3{view-timeline:--d3 block}.js #durak-4{view-timeline:--d4 block}
-    .js #durak-5{view-timeline:--d5 block}.js #durak-6{view-timeline:--d6 block}.js #durak-7{view-timeline:--d7 block}.js #durak-8{view-timeline:--d8 block}
-    .js .harita [data-d],.js .harita [data-d] .bas,.js .harita [data-d] .dalga,.js .harita [data-d] b,.js .kart::before,.js .kart-ad i::after{animation-timing-function:linear;animation-fill-mode:both}
-    .js .harita .seg{animation-name:rota-ciz;animation-range:entry 5% entry 85%}
-    .js .harita .h-isik{animation-name:belir;animation-range:entry 20% entry 90%}
-    .js .harita .igne .bas{animation-name:igne-in;animation-range:entry 70% entry 100%;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
-    .js .harita .igne .dalga{animation-name:dalga;animation-range:entry 85% cover 45%}
-    .js .harita .igne.koken .dalga{animation-name:none}
-    .js .harita .igne b{animation-name:ad;animation-range:entry 75% entry 100%}
-    .js .kart::before{animation-name:yak;animation-range:entry 0px entry 140px}
-    .js .kart-ad i::after{animation-name:nokta;animation-range:entry 40px entry 120px}
-    .js .harita [data-d="1"],.js .harita [data-d="1"] .bas,.js .harita [data-d="1"] .dalga,.js .harita [data-d="1"] b,.js #durak-1::before,.js #durak-1 .kart-ad i::after{animation-timeline:--d1}
-    .js .harita [data-d="2"],.js .harita [data-d="2"] .bas,.js .harita [data-d="2"] .dalga,.js .harita [data-d="2"] b,.js #durak-2::before,.js #durak-2 .kart-ad i::after{animation-timeline:--d2}
-    .js .harita [data-d="3"],.js .harita [data-d="3"] .bas,.js .harita [data-d="3"] .dalga,.js .harita [data-d="3"] b,.js #durak-3::before,.js #durak-3 .kart-ad i::after{animation-timeline:--d3}
-    .js .harita [data-d="4"],.js .harita [data-d="4"] .bas,.js .harita [data-d="4"] .dalga,.js .harita [data-d="4"] b,.js #durak-4::before,.js #durak-4 .kart-ad i::after{animation-timeline:--d4}
-    .js .harita [data-d="5"],.js .harita [data-d="5"] .bas,.js .harita [data-d="5"] .dalga,.js .harita [data-d="5"] b,.js #durak-5::before,.js #durak-5 .kart-ad i::after{animation-timeline:--d5}
-    .js .harita [data-d="6"],.js .harita [data-d="6"] .bas,.js .harita [data-d="6"] .dalga,.js .harita [data-d="6"] b,.js #durak-6::before,.js #durak-6 .kart-ad i::after{animation-timeline:--d6}
-    .js .harita [data-d="7"],.js .harita [data-d="7"] .bas,.js .harita [data-d="7"] .dalga,.js .harita [data-d="7"] b,.js #durak-7::before,.js #durak-7 .kart-ad i::after{animation-timeline:--d7}
-    .js .harita [data-d="8"],.js .harita [data-d="8"] .bas,.js .harita [data-d="8"] .dalga,.js .harita [data-d="8"] b,.js #durak-8::before,.js #durak-8 .kart-ad i::after{animation-timeline:--d8}
-  }
-}
-@keyframes rota-ciz{from{clip-path:circle(0% at var(--cx) var(--cy))}}
-@keyframes igne-in{from{opacity:0;transform:translateY(-16px) rotate(-45deg) scale(.5)}}
-@keyframes dalga{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
-@keyframes nokta{from{transform:scale(0)}}
-@keyframes ad{from{opacity:0}}
-@keyframes yak{from{transform:scaleX(0)}}
-@keyframes belir{from{opacity:0}}
-
 @media (prefers-reduced-motion:no-preference){
-  .sdt-yok .harita .seg{clip-path:circle(0% at var(--cx) var(--cy));transition:clip-path 1.6s var(--cik)}
-  .sdt-yok .harita .h-isik{opacity:0;transition:opacity 1.2s}
-  .sdt-yok .igne .bas{opacity:0;transform:translateY(-16px) rotate(-45deg) scale(.5);transition:opacity .5s .9s,transform .8s cubic-bezier(.3,1.5,.5,1) .9s}
-  .sdt-yok .igne b{opacity:0;transition:opacity .6s 1.2s}
-  .sdt-yok .kart::before{transform:scaleX(0);transition:transform 1s var(--cik)}
-  .sdt-yok .kart-ad i::after{transform:scale(0);transition:transform .6s var(--cik) .3s}
-  .sdt-yok .harita .seg.var{clip-path:circle(var(--r) at var(--cx) var(--cy))}
-  .sdt-yok .h-isik.var,.sdt-yok .igne.var .bas,.sdt-yok .igne.var b{opacity:1}
-  .sdt-yok .kart.var::before{transform:none}
-  .sdt-yok .igne.var .bas{transform:rotate(-45deg)}
-  .sdt-yok .kart.var .kart-ad i::after{transform:none}
+  .js .harita .seg{transform:scale(0);transform-origin:var(--cx) var(--cy);opacity:0;transition:transform 1.4s var(--cik),opacity .3s}
+  .js .harita .h-isik{opacity:0;transition:opacity 1.2s}
+  .js .igne:not(.koken) .bas{opacity:0;transform:translateY(-16px) rotate(-45deg) scale(.5);transition:opacity .4s .7s,transform .7s cubic-bezier(.3,1.5,.5,1) .7s}
+  .js .igne b{opacity:0;transition:opacity .6s 1s}
+  .js .kart::before{transform:scaleX(0);transition:transform 1s var(--cik)}
+  .js .kart-ad i::after{transform:scale(0);transition:transform .6s var(--cik) .3s}
+  .js .harita .seg.var{transform:none;opacity:1}
+  .js .h-isik.var,.js .igne.var .bas,.js .igne.var b{opacity:1}
+  .js .igne.var .bas{transform:rotate(-45deg)}
+  .js .igne.var:not(.koken) .dalga{animation:dalga 1.2s ease-out 1s both}
+  .js .kart.var::before{transform:none}
+  .js .kart.var .kart-ad i::after{transform:none}
 }
+
+@keyframes dalga{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
 
 
 .hizmetler{display:grid;gap:48px}
@@ -432,7 +416,7 @@ html:not(.js) .onizleme{display:none}
 
 .yaz{position:fixed;right:16px;bottom:16px;z-index:40;width:56px;height:56px;padding:0;--k:12px;transition:transform .45s var(--cik),opacity .3s}
 .yaz .ik{width:26px;height:26px}
-html:not(.kay) .yaz,.asagi .yaz,.sonda .yaz{transform:translateY(24px);opacity:0;pointer-events:none;visibility:hidden;transition:transform .45s var(--cik),opacity .3s,visibility 0s .45s}
+html:not(.kay) .yaz,.sonda .yaz{transform:translateY(24px);opacity:0;pointer-events:none;visibility:hidden;transition:transform .45s var(--cik),opacity .3s,visibility 0s .45s}
 @media (min-width:1024px){.yaz{display:none}}
 
 
@@ -470,8 +454,6 @@ html:not(.kay) .yaz,.asagi .yaz,.sonda .yaz{transform:translateY(24px);opacity:0
 @media (max-width:420px){.ust{gap:10px}.ust-rez,.dugme.ust-rez{padding:0 6px}.kelime{letter-spacing:.1em}}
 
 @media (max-width:1023px){
-  .harita-yapis{transition:transform .45s var(--cik)}
-  .kay.asagi:not(.menu-acik) .harita-yapis{transform:translateY(calc(-1 * var(--ust) - env(safe-area-inset-top)))}
   
   .harita{max-width:calc(42svh * 960 / 416);margin-inline:auto}
 }
@@ -481,7 +463,7 @@ html:not(.kay) .yaz,.asagi .yaz,.sonda .yaz{transform:translateY(24px);opacity:0
   .harita{max-width:100%}
   .acilis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:28px;min-height:0;padding-bottom:40px}
   .acilis-ic{grid-row:1;grid-column:1}
-  .h-foto{grid-column:2}
+  .h-medya{grid-column:2}
   h1{font-size:2rem}
 }
 
