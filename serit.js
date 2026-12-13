@@ -21,16 +21,17 @@
   var sdt = w.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
   if (!sdt) {
     h.classList.add('sdt-yok');
-    var enCok = 0, harita = $$('.harita [data-d]');
+    var enCok = 0, isaret = $$('.harita [data-d], .kart[data-n]');
+    var hepsi = function () { isaret.forEach(function (el) { el.classList.add('var'); }); };
     var o3 = io(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var n = +e.target.dataset.n; if (n <= enCok) return;
         enCok = n;
-        harita.forEach(function (el) { if (+el.dataset.d <= enCok) el.classList.add('var'); });
+        isaret.forEach(function (el) { if (+(el.dataset.d || el.dataset.n) <= enCok) el.classList.add('var'); });
       });
-    }, { rootMargin: '-35% 0px -35% 0px' });
-    $$('.kart[data-n]').forEach(function (k) { if (o3) o3.observe(k); else harita.forEach(function (el) { el.classList.add('var'); }); });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    if (!o3) hepsi(); else $$('.kart[data-n]').forEach(function (k) { o3.observe(k); });
   }
 
   var menu = $('.menu');
@@ -51,32 +52,6 @@
     if (e.key !== 'Escape' || !menu || !menu.open) return;
     kapat(menu); var s = $('summary', menu); if (s) s.focus();
   });
-
-  var filmler = $$('.film');
-  function vid(k) { return k && $('video', k); }
-  function oynat(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  document.querySelectorAll('.film video').forEach(function (v) { v.controls = false; });
-  function sustur(k) { var v = vid(k); if (!v) return; v.pause(); v.muted = true; v.controls = false; k.classList.remove('caliyor'); }
-  filmler.forEach(function (k) {
-    var v = vid(k), b = $('.film-ses', k); if (!v) return;
-    v.addEventListener('ended', function () { k.classList.remove('caliyor'); v.controls = false; v.muted = true; });
-    if (b) b.addEventListener('click', function () {
-      filmler.forEach(function (o) { if (o !== k) sustur(o); });
-      if (v.preload === 'none') v.preload = 'auto';
-      v.muted = false; v.controls = true; try { v.currentTime = 0; } catch (e) {}
-      k.classList.add('caliyor'); k.dataset.izlendi = '1'; oynat(v);
-    });
-  });
-  var o5 = io(function (es) {
-    es.forEach(function (e) {
-      var k = e.target, v = vid(k); if (!v) return;
-      if (!e.isIntersecting) { v.pause(); return; }
-      if (k.classList.contains('caliyor')) { oynat(v); return; }
-      if (az.matches || k.dataset.izlendi) return;
-      k.dataset.izlendi = '1'; v.muted = true; if (v.preload === 'none') v.preload = 'auto'; oynat(v);
-    });
-  }, { threshold: 0.6 });
-  filmler.forEach(function (k) { if (o5) o5.observe(k); });
 
   var M = w.KVMesaj, form = $('#rez-form');
   function iso(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
