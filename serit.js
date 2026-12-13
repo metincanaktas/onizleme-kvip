@@ -175,8 +175,7 @@
     hb.addEventListener('click', function () { hb.hidden = true; hv.dataset.izin = '1'; oynat(); });
     if (az.matches || tasarruf) hb.hidden = false;
     else { hv.dataset.izin = '1'; var basla = function () { hv.dataset.yuklendi = '1'; oynat(); };
-      var sonra = function () { setTimeout(basla, 800); };
-      if (d.readyState === 'complete') sonra(); else w.addEventListener('load', sonra, { once: true }); }
+      if (d.readyState === 'complete') basla(); else w.addEventListener('load', basla, { once: true }); }
     var o9 = io(function (es) {
       var e = es[es.length - 1];
       if (!e.isIntersecting) { if (!hv.paused) hv.pause(); }
