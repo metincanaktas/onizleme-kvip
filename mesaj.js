@@ -3,12 +3,13 @@
   const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
   const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
   const HIZMET = { transfer: "Premium transfer ve taşımacılık", havaalani: "Havaalanı transferi", seyahat: "Yurt içi ve yurt dışı seyahat", dugun: "Düğün, nişan ve özel günler" };
-  const GENEL = "Merhaba, Korkmaz VIP ile transfer için bilgi almak istiyorum.";
+  const GENEL = "Merhaba, Korkmaz VIP ile transfer için rezervasyon yapmak istiyorum.";
+  const ALANLAR = "\n\nNereden: \nNereye: \nTarih: \nSaat: \nYolcu sayısı: ";
   const KISA = {
-    transfer: "Merhaba, premium transfer için bilgi almak istiyorum.",
-    havaalani: "Merhaba, havaalanı transferi için bilgi almak istiyorum.",
-    seyahat: "Merhaba, yurt içi ya da yurt dışı seyahat için bilgi almak istiyorum.",
-    dugun: "Merhaba, düğün, nişan ya da özel gün için bilgi almak istiyorum."
+    transfer: "Merhaba, premium transfer için rezervasyon yapmak istiyorum.",
+    havaalani: "Merhaba, havaalanı transferi için rezervasyon yapmak istiyorum.",
+    seyahat: "Merhaba, yurt içi ya da yurt dışı seyahat için rezervasyon yapmak istiyorum.",
+    dugun: "Merhaba, düğün, nişan ya da özel gün için rezervasyon yapmak istiyorum."
   };
 
   const temiz = s => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f*_~`]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
@@ -32,7 +33,8 @@
   }
 
   const kisa = h => KISA[h] || GENEL;
-  const kisaLink = h => `https://wa.me/${WA}?text=${encodeURIComponent(kisa(h))}`;
+  const hazir = h => kisa(h) + ALANLAR;
+  const kisaLink = h => `https://wa.me/${WA}?text=${encodeURIComponent(hazir(h))}`;
 
   function denetle(v, bugunIso) {
     const h = {};
@@ -63,6 +65,6 @@
 
   const link = v => `https://wa.me/${WA}?text=${encodeURIComponent(metin(v))}`;
 
-  const api = { WA, HIZMET, GENEL, KISA, temiz, tarihYaz, gunIso, kisa, kisaLink, denetle, metin, link };
+  const api = { WA, HIZMET, GENEL, KISA, ALANLAR, hazir, temiz, tarihYaz, gunIso, kisa, kisaLink, denetle, metin, link };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.KVMesaj = api;
 })(this);

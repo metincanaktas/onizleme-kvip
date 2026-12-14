@@ -414,14 +414,34 @@ html:not(.js) .onizleme{display:none}
 }
 
 
-.yaz{position:fixed;right:16px;bottom:16px;z-index:40;width:56px;height:56px;padding:0;--k:12px;transition:transform .45s var(--cik),opacity .3s}
-.yaz .ik{width:26px;height:26px}
-html:not(.kay) .yaz,.sonda .yaz{transform:translateY(24px);opacity:0;pointer-events:none;visibility:hidden;transition:transform .45s var(--cik),opacity .3s,visibility 0s .45s}
+
+.yaz{position:fixed;right:16px;bottom:16px;z-index:40;min-height:52px;padding:0 20px 0 16px;gap:8px;--k:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .45s var(--cik),opacity .3s}
+.yaz .ik{width:24px;height:24px}
+.sonda .yaz{transform:translateY(24px);opacity:0;pointer-events:none;visibility:hidden;transition:transform .45s var(--cik),opacity .3s,visibility 0s .45s}
 @media (min-width:1024px){.yaz{display:none}}
 
 
 .alt-son{display:grid;gap:12px;justify-items:center;text-align:center;padding:48px var(--kenar) 96px;border-top:1px solid var(--cizgi);background:rgba(11,10,8,.72);color:var(--fildisi2);font-size:.95rem}
 .logo-son .kelime{font-size:18px}
+.alt-yasal{display:flex;flex-wrap:wrap;justify-content:center;column-gap:20px;row-gap:0;max-width:720px}
+.alt-yasal a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--fildisi2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--cizgi2)}
+.alt-yasal a:hover{color:var(--altin)}
+.rz-kvkk{margin-top:16px;color:var(--fildisi2);font-size:1rem}
+.rz-kvkk a{color:var(--altin);text-decoration:underline;text-underline-offset:4px}
+
+.yasal{max-width:820px;margin-inline:auto;padding-top:calc(var(--ust) + 56px)}
+.yasal h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;margin-bottom:8px}
+.yasal h2{font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.2;margin:40px 0 12px;color:var(--altin)}
+.yasal p,.yasal li,.yasal dd,.yasal dt{color:var(--fildisi2);max-width:70ch}
+.yasal p+p{margin-top:12px}
+.yasal ul{margin:12px 0 0;padding-left:1.25em;display:grid;gap:6px}
+.yasal .tablo{display:grid;gap:0;margin:12px 0 0;border-top:1px solid var(--cizgi)}
+.yasal .tablo div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--cizgi)}
+.yasal dt{font-weight:600;color:var(--fildisi)}
+.yasal dd{margin:0;overflow-wrap:anywhere}
+.yasal .dugmeler{margin-top:48px}
+mark.bos{background:rgba(230,207,139,.16);color:var(--altin);padding:0 4px;border:1px dashed var(--cizgi2);border-radius:2px}
+@media (max-width:520px){.yasal .tablo div{grid-template-columns:1fr;gap:2px}}
 .alt-iletisim a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--cizgi2)}
 
 
